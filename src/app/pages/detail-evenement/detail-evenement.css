@@ -1,0 +1,42 @@
+
+.detail-evenement {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+}
+
+.detail-evenement h1 {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.detail-evenement p {
+  line-height: 1.7;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.evenement-introuvable {
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 30px;
+  text-align: center;
+}
+
+.detail-evenement a,
+.evenement-introuvable a {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 10px 18px;
+  background-color: #111111;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.detail-evenement a:hover,
+.evenement-introuvable a:hover {
+  background-color: #444444;
+}

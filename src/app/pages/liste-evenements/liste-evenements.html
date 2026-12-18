@@ -1,1 +1,23 @@
-<p>liste-evenements works!</p>
+<section class="liste-evenements">
+  <h1>Événements disponibles</h1>
+
+  @for (evenement of listeEvenements(); track evenement.id) {
+    <article class="carte-evenement">
+      <h2>{{ evenement.titre }}</h2>
+
+      <p>{{ evenement.description }}</p>
+
+      <p><strong>Catégorie :</strong> {{ evenement.categorie }}</p>
+
+      <p><strong>Club :</strong> {{ evenement.club }}</p>
+
+      <p><strong>Date :</strong> {{ evenement.date | date:'dd/MM/yyyy' }}</p>
+
+      <a [routerLink]="['/evenements', evenement.id]">
+        Voir les détails
+      </a>
+    </article>
+  } @empty {
+    <p>Aucun événement disponible pour le moment.</p>
+  }
+</section>

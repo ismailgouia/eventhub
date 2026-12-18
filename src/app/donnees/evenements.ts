@@ -1,4 +1,3 @@
-
 import { Evenement } from '../modeles/evenement';
 
 export const EVENEMENTS: Evenement[] = [
@@ -12,7 +11,7 @@ export const EVENEMENTS: Evenement[] = [
     lieu: 'ISET Rades',
     capacite: 30,
     placesReservees: 10,
-    gratuit: true
+    gratuit: true,
   },
   {
     id: 2,
@@ -24,7 +23,7 @@ export const EVENEMENTS: Evenement[] = [
     lieu: 'Amphithéâtre ISET Rades',
     capacite: 100,
     placesReservees: 100,
-    gratuit: true
+    gratuit: true,
   },
   {
     id: 3,
@@ -36,7 +35,7 @@ export const EVENEMENTS: Evenement[] = [
     lieu: 'Laboratoire informatique',
     capacite: 40,
     placesReservees: 39,
-    gratuit: true
+    gratuit: true,
   },
   {
     id: 4,
@@ -48,7 +47,7 @@ export const EVENEMENTS: Evenement[] = [
     lieu: 'Sidi Bou Said',
     capacite: 25,
     placesReservees: 12,
-    gratuit: false
+    gratuit: false,
   },
   {
     id: 5,
@@ -60,7 +59,7 @@ export const EVENEMENTS: Evenement[] = [
     lieu: 'Salle TP 3',
     capacite: 20,
     placesReservees: 5,
-    gratuit: true
+    gratuit: true,
   },
   {
     id: 6,
@@ -72,7 +71,7 @@ export const EVENEMENTS: Evenement[] = [
     lieu: 'ISET Rades',
     capacite: 80,
     placesReservees: 45,
-    gratuit: false
+    gratuit: false,
   },
   {
     id: 7,
@@ -84,7 +83,7 @@ export const EVENEMENTS: Evenement[] = [
     lieu: 'Salle polyvalente',
     capacite: 50,
     placesReservees: 20,
-    gratuit: false
+    gratuit: false,
   },
   {
     id: 8,
@@ -96,6 +95,6 @@ export const EVENEMENTS: Evenement[] = [
     lieu: 'Musée national du Bardo',
     capacite: 30,
     placesReservees: 25,
-    gratuit: false
-  }
+    gratuit: false,
+  },
 ];

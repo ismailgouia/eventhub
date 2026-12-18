@@ -13,9 +13,11 @@
       Événements
     </a>
 
-    <a routerLink="/mes-reservations" routerLinkActive="active">
-      Mes réservations ({{ reservations.nombreReservations() }})
-    </a>
+    @if (session.utilisateur()?.role === 'etudiant') {
+  <a routerLink="/mes-reservations" routerLinkActive="active">
+    Mes réservations ({{ reservations.nombreReservations() }})
+  </a>
+}
 
     @if (session.estConnecte()) {
       <span>Bienvenue, {{ session.utilisateur()?.nom }}</span>
