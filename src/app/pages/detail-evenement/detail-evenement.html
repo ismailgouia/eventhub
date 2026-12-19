@@ -14,7 +14,7 @@
 
     <p><strong>Capacité :</strong> {{ evenement.capacite }}</p>
 
-    <p><strong>Places réservées :</strong> {{ evenement.placesReservees }}</p>
+    <p><strong>Places réservées :</strong> {{ placesReservees() }}</p>
 
     <p>
       <strong>Places restantes :</strong>
@@ -26,28 +26,45 @@
       <strong>Tarif :</strong>
       {{ evenement.gratuit ? 'Gratuit' : 'Payant' }}
     </p>
-    <form [formGroup]="formulaireReservation" (ngSubmit)="reserver()">
-      <h2>Réserver des places</h2>
 
-      <label for="nbPlaces">Nombre de places :</label>
+    @if (session.utilisateur()?.role === 'etudiant') {
+      @if (dejaReserve()) {
+        <p>Vous avez déjà réservé cet événement.</p>
+      } @else {
+        <form [formGroup]="formulaireReservation" (ngSubmit)="reserver()">
+          <h2>Réserver des places</h2>
 
-      <input
-        id="nbPlaces"
-        type="number"
-        formControlName="nbPlaces"
-        min="1"
-        [max]="placesDisponibles()"
-      />
+          <label for="nbPlaces">Nombre de places :</label>
 
-      <button type="submit" [disabled]="formulaireReservation.invalid || placesDisponibles() === 0">
-        Confirmer la réservation
-      </button>
-    </form>
+          <input
+            id="nbPlaces"
+            type="number"
+            formControlName="nbPlaces"
+            min="1"
+            [max]="placesDisponibles()"
+          />
+
+          <button
+            type="submit"
+            [disabled]="formulaireReservation.invalid || placesDisponibles() === 0"
+          >
+            Confirmer la réservation
+          </button>
+        </form>
+      }
+    } @else if (session.utilisateur()?.role === 'organisateur') {
+      <p>Seuls les étudiants peuvent réserver des places.</p>
+    } @else {
+      <p>Veuillez vous connecter en tant qu'étudiant pour réserver.</p>
+      <a routerLink="/connexion">Se connecter</a>
+    }
+
     @if (messageReservation) {
       <p class="message-reservation">
         {{ messageReservation }}
       </p>
     }
+
     <a routerLink="/evenements">Retour aux événements</a>
   </section>
 } @else {

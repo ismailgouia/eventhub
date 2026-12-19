@@ -50,4 +50,6 @@
   </p>
 
   <button (click)="favoriClique.emit(evenement())">Ajouter aux favoris</button>
+
+  <button [routerLink]="['/evenements', evenement().id]">Voir les détails</button>
 </article>

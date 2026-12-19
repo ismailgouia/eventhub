@@ -4,9 +4,10 @@ import { DatePipe } from '@angular/common';
 import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
 import { inject, computed } from '@angular/core';
 import { Reservations } from '../../services/reservations';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [DatePipe, EtatPlacesPipe],
+  imports: [DatePipe, EtatPlacesPipe, RouterLink],
   selector: 'app-carte-evenement',
   styleUrl: './carte-evenement.css',
   templateUrl: './carte-evenement.html',

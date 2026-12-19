@@ -29,7 +29,7 @@ import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
   templateUrl: './detail-evenement.html',
 })
 export class DetailEvenement {
-  private session = inject(Session);
+  protected session = inject(Session);
 
   private fb = inject(FormBuilder);
   protected formulaireReservation = this.fb.group({
@@ -91,13 +91,26 @@ export class DetailEvenement {
    */
   protected placesDisponibles = computed(() => this.reservations.getPlacesDisponibles(this.id));
 
-  protected reserver(): void {
-    console.log('Reservation button clicked');
-
+  protected placesReservees = computed(
+    () =>
+      (this.evenement?.placesReservees ?? 0) + this.reservations.getNombrePlacesReservees(this.id),
+  );
+  /**
+   * Indique si l'étudiant connecté possède déjà
+   * une réservation pour cet événement.
+   */
+  protected dejaReserve = computed(() => {
     const utilisateur = this.session.utilisateur();
-    console.log('Utilisateur:', utilisateur);
-    console.log('Formulaire invalide:', this.formulaireReservation.invalid);
-    console.log('Événement:', this.evenement);
+
+    if (!utilisateur) {
+      return false;
+    }
+
+    return this.reservations.aDejaReserve(utilisateur.email, this.id);
+  });
+
+  protected reserver(): void {
+    const utilisateur = this.session.utilisateur();
 
     if (!utilisateur || utilisateur.role !== 'etudiant') {
       return;
