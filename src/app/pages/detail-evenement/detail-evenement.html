@@ -3,60 +3,58 @@
     <h1>{{ evenement.titre }}</h1>
 
     <p>{{ evenement.description }}</p>
-  
-  <p><strong>Catégorie :</strong> {{ evenement.categorie }}</p>
 
-  <p><strong>Club organisateur :</strong> {{ evenement.club }}</p>
+    <p><strong>Catégorie :</strong> {{ evenement.categorie }}</p>
 
-  <p><strong>Date :</strong> {{ evenement.date | date:'dd/MM/yyyy' }}</p>
+    <p><strong>Club organisateur :</strong> {{ evenement.club }}</p>
 
-  <p><strong>Lieu :</strong> {{ evenement.lieu }}</p>
+    <p><strong>Date :</strong> {{ evenement.date | date: 'dd/MM/yyyy' }}</p>
 
-  <p><strong>Capacité :</strong> {{ evenement.capacite }}</p>
+    <p><strong>Lieu :</strong> {{ evenement.lieu }}</p>
 
-  <p><strong>Places réservées :</strong> {{ evenement.placesReservees }}</p>
+    <p><strong>Capacité :</strong> {{ evenement.capacite }}</p>
 
-  <p>
-    <strong>Places restantes :</strong>
-    {{ placesDisponibles() }}
-  </p>
+    <p><strong>Places réservées :</strong> {{ evenement.placesReservees }}</p>
 
-  <p>
-    <strong>Tarif :</strong>
-    {{ evenement.gratuit ? 'Gratuit' : 'Payant' }}
-  </p>
-  <form [formGroup]="formulaireReservation" (ngSubmit)="reserver()">
-  <h2>Réserver des places</h2>
+    <p>
+      <strong>Places restantes :</strong>
+      {{ placesDisponibles() }}
+      ({{ placesDisponibles() | etatPlaces }})
+    </p>
 
-  <label for="nbPlaces">Nombre de places :</label>
+    <p>
+      <strong>Tarif :</strong>
+      {{ evenement.gratuit ? 'Gratuit' : 'Payant' }}
+    </p>
+    <form [formGroup]="formulaireReservation" (ngSubmit)="reserver()">
+      <h2>Réserver des places</h2>
 
-  <input
-    id="nbPlaces"
-    type="number"
-    formControlName="nbPlaces"
-    min="1"
-    [max]="placesDisponibles()"
-  />
+      <label for="nbPlaces">Nombre de places :</label>
 
-  <button
-  type="submit"
-  [disabled]="formulaireReservation.invalid || placesDisponibles() === 0"
->
-  Confirmer la réservation
-</button>
-</form>
-@if (messageReservation) {
-  <p class="message-reservation">
-    {{ messageReservation }}
-  </p>
-}
-  <a routerLink="/evenements">Retour aux événements</a>
+      <input
+        id="nbPlaces"
+        type="number"
+        formControlName="nbPlaces"
+        min="1"
+        [max]="placesDisponibles()"
+      />
+
+      <button type="submit" [disabled]="formulaireReservation.invalid || placesDisponibles() === 0">
+        Confirmer la réservation
+      </button>
+    </form>
+    @if (messageReservation) {
+      <p class="message-reservation">
+        {{ messageReservation }}
+      </p>
+    }
+    <a routerLink="/evenements">Retour aux événements</a>
   </section>
 } @else {
   <section class="evenement-introuvable">
     <h1>Événement introuvable</h1>
     <p>Cet événement n'existe pas ou n'est plus disponible.</p>
-  
-  <a routerLink="/evenements">Retour aux événements</a>
+
+    <a routerLink="/evenements">Retour aux événements</a>
   </section>
 }

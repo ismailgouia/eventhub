@@ -4,18 +4,26 @@ import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CarteEvenement } from '../../composants/carte-evenement/carte-evenement';
 import { signal } from '@angular/core';
-import { Evenement } from '../../modeles/evenement';
+import { FiltreEvenementsPipe } from '../../pipes/filtre-evenements-pipe';
+import { Categorie, Evenement } from '../../modeles/evenement';
+import { TriEvenementsPipe } from '../../pipes/tri-evenements-pipe';
 
 @Component({
-  imports: [CarteEvenement],
+  imports: [CarteEvenement, FiltreEvenementsPipe, TriEvenementsPipe],
   selector: 'app-liste-evenements',
   styleUrl: './liste-evenements.css',
   templateUrl: './liste-evenements.html',
 })
 export class ListeEvenements {
+  protected critereTri = signal<'date-asc' | 'date-desc' | 'places'>('date-asc');
+
+  protected categorieSelectionnee = signal<Categorie | 'toutes'>('toutes');
+
   private evenements = inject(Evenements);
 
   protected listeEvenements = this.evenements.listeEvenements;
+
+  protected recherche = signal('');
 
   protected favoris = signal<Evenement[]>([]);
 

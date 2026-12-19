@@ -1,8 +1,37 @@
 <section class="liste-evenements">
   <h1>Événements disponibles</h1>
+  <input
+    type="text"
+    placeholder="Rechercher par titre ou par club..."
+    [value]="recherche()"
+    (input)="recherche.set($any($event.target).value)"
+  />
+
+  <select
+    [value]="categorieSelectionnee()"
+    (change)="categorieSelectionnee.set($any($event.target).value)"
+  >
+    <option value="toutes">Toutes les catégories</option>
+    <option value="atelier">Atelier</option>
+    <option value="conference">Conférence</option>
+    <option value="competition">Compétition</option>
+    <option value="sortie">Sortie</option>
+  </select>
+
+  <select [value]="critereTri()" (change)="critereTri.set($any($event.target).value)">
+    <option value="date-asc">Date : plus proche</option>
+    <option value="date-desc">Date : plus éloignée</option>
+    <option value="places">Places disponibles</option>
+  </select>
+
   <p>Nombre de favoris : {{ favoris().length }}</p>
 
-  @for (evenement of listeEvenements(); track evenement.id) {
+  @for (
+    evenement of listeEvenements()
+      | filtreEvenements: recherche() : categorieSelectionnee()
+      | triEvenements: critereTri();
+    track evenement.id
+  ) {
     <app-carte-evenement [evenement]="evenement" (favoriClique)="ajouterFavori($event)" />
   } @empty {
     <p>Aucun événement disponible pour le moment.</p>

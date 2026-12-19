@@ -8,6 +8,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Session } from '../../services/session';
 import { Reservation } from '../../modeles/reservation';
+import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
 
 /**
  * Composant responsable de l'affichage des détails
@@ -22,7 +23,7 @@ import { Reservation } from '../../modeles/reservation';
  * Route : /evenements/5
  */
 @Component({
-  imports: [DatePipe, RouterLink, ReactiveFormsModule],
+  imports: [DatePipe, RouterLink, ReactiveFormsModule, EtatPlacesPipe],
   selector: 'app-detail-evenement',
   styleUrl: './detail-evenement.css',
   templateUrl: './detail-evenement.html',
