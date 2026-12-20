@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Session } from '../../services/session';
 import { Utilisateur } from '../../modeles/utilisateur';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 
 /**
  * Composant responsable de l'authentification des utilisateurs.
@@ -24,6 +24,9 @@ import { Router } from '@angular/router';
   templateUrl: './connexion.html',
 })
 export class Connexion {
+  /** Permet de récupérer les paramètres de l'URL actuelle. */
+  private route = inject(ActivatedRoute);
+
   /** Service de navigation entre les différentes routes. */
   private router = inject(Router);
 
@@ -96,6 +99,13 @@ export class Connexion {
     this.session.connecter(utilisateur);
     this.messageErreur = '';
 
-    this.router.navigate(['/evenements']);
+    // Récupère la destination initialement demandée.
+    const retour = this.route.snapshot.queryParamMap.get('retour');
+
+    // Accepte uniquement les chemins internes à l'application.
+    const destination =
+      retour?.startsWith('/') && !retour.startsWith('//') ? retour : '/evenements';
+
+    this.router.navigateByUrl(destination);
   }
 }
