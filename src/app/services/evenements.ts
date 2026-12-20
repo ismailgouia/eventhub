@@ -13,13 +13,41 @@ import { EVENEMENTS } from '../donnees/evenements';
 })
 export class Evenements {
   /**
+   * Key used to store events in LocalStorage.
+   */
+  private readonly storageKey = 'eventhub_events';
+
+  /**
+   * Loads previously saved events from LocalStorage.
+   */
+  private chargerEvenements(): Evenement[] {
+    const donnees = localStorage.getItem(this.storageKey);
+
+    if (!donnees) {
+      return EVENEMENTS;
+    }
+
+    try {
+      const evenements = JSON.parse(donnees) as Evenement[];
+
+      return evenements.map((evenement) => ({
+        ...evenement,
+        date: new Date(evenement.date),
+      }));
+    } catch {
+      console.error('Impossible de charger les événements sauvegardés.');
+      return EVENEMENTS;
+    }
+  }
+
+  /**
    * Stocke les événements dans un Signal.
    *
    * Initialise la liste à partir des données locales.
    *
    * @private
    */
-  private evenements = signal<Evenement[]>(EVENEMENTS);
+  private evenements = signal<Evenement[]>(this.chargerEvenements());
 
   /**
    * Expose la liste des événements en lecture seule.
@@ -54,6 +82,8 @@ export class Evenements {
     };
 
     this.evenements.update((liste) => [...liste, nouvelEvenement]);
+
+    localStorage.setItem(this.storageKey, JSON.stringify(this.evenements()));
 
     return id;
   }

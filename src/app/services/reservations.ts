@@ -88,7 +88,30 @@ export class Reservations {
    *
    * @private
    */
-  private reservations = signal<Reservation[]>([]);
+  /**
+   * Loads previously saved reservations from LocalStorage.
+   */
+  private chargerReservations(): Reservation[] {
+    const donnees = localStorage.getItem(this.storageKey);
+
+    if (!donnees) {
+      return [];
+    }
+
+    try {
+      const reservations = JSON.parse(donnees) as Reservation[];
+
+      return reservations.map((reservation) => ({
+        ...reservation,
+        dateReservation: new Date(reservation.dateReservation),
+      }));
+    } catch {
+      console.error('Impossible de charger les réservations sauvegardées.');
+      return [];
+    }
+  }
+
+  private reservations = signal<Reservation[]>(this.chargerReservations());
 
   /**
    * Expose la liste des réservations en lecture seule.
@@ -110,6 +133,8 @@ export class Reservations {
    */
   ajouterReservation(reservation: Reservation): void {
     this.reservations.update((liste) => [...liste, reservation]);
+
+    localStorage.setItem(this.storageKey, JSON.stringify(this.reservations()));
   }
 
   /**
@@ -261,7 +286,17 @@ export class Reservations {
    * Removing the reservation also releases its seats,
    * since available places are calculated from reservations.
    */
+  /**
+   * Cancels a reservation and updates LocalStorage.
+   */
   annulerReservation(id: number): void {
     this.reservations.update((liste) => liste.filter((reservation) => reservation.id !== id));
+
+    localStorage.setItem(this.storageKey, JSON.stringify(this.reservations()));
   }
+
+  /**
+   * Key used to store reservations in LocalStorage.
+   */
+  private readonly storageKey = 'eventhub_reservations';
 }
