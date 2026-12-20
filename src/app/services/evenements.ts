@@ -35,4 +35,26 @@ export class Evenements {
   getEvenementParId(id: number): Evenement | undefined {
     return this.listeEvenements().find((evenement) => evenement.id === id);
   }
+
+  /**
+   * Adds a new event to the shared event list.
+   *
+   * Generates a unique ID and initializes its reservation count.
+   *
+   * @param evenement Data of the event to create.
+   * @returns The ID assigned to the new event.
+   */
+  ajouterEvenement(evenement: Omit<Evenement, 'id' | 'placesReservees'>): number {
+    const id = Math.max(0, ...this.evenements().map((e) => e.id)) + 1;
+
+    const nouvelEvenement: Evenement = {
+      ...evenement,
+      id,
+      placesReservees: 0,
+    };
+
+    this.evenements.update((liste) => [...liste, nouvelEvenement]);
+
+    return id;
+  }
 }
