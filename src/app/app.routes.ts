@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 import { ListeEvenements } from './pages/liste-evenements/liste-evenements';
 import { authGuard } from './guards/auth-guard';
 import { organisateurGuard } from './guards/organisateur-guard';
+import { PageNotFound } from './pages/page-not-found/page-not-found';
 
 export const routes: Routes = [
   {
@@ -40,8 +41,9 @@ export const routes: Routes = [
     redirectTo: 'evenements',
     pathMatch: 'full',
   },
+
   {
     path: '**',
-    redirectTo: 'evenements',
+    component: PageNotFound,
   },
 ];
