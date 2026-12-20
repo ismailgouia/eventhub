@@ -36,4 +36,18 @@
   } @empty {
     <p>Aucun événement disponible pour le moment.</p>
   }
+
+  <section class="evenements-recommandes">
+    @defer (on viewport) {
+      <h2>Événements recommandés</h2>
+
+      @for (evenement of evenementsRecommandes(); track evenement.id) {
+        <app-carte-evenement [evenement]="evenement" (favoriClique)="ajouterFavori($event)" />
+      } @empty {
+        <p>Aucun événement à recommander.</p>
+      }
+    } @placeholder {
+      <p>Les événements recommandés seront bientôt affichés...</p>
+    }
+  </section>
 </section>

@@ -1,0 +1,15 @@
+.evenements-recommandes {
+  margin-top: 50px;
+  padding-top: 25px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.evenements-recommandes h2 {
+  margin-bottom: 24px;
+  color: #1f2937;
+  font-size: 1.6rem;
+}
+
+.evenements-recommandes p {
+  color: #6b7280;
+}

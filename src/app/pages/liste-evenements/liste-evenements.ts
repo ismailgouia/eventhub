@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Evenements } from '../../services/evenements';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -36,4 +36,10 @@ export class ListeEvenements {
       return [...liste, evenement];
     });
   }
+
+  protected evenementsRecommandes = computed(() =>
+    [...this.listeEvenements()]
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+      .slice(0, 3),
+  );
 }
