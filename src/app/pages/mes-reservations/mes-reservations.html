@@ -1,1 +1,33 @@
-<p>mes-reservations works!</p>
+<section class="mes-reservations">
+  <h1>Mes réservations</h1>
+
+  @if (mesReservations().length > 0) {
+    <div class="liste-reservations">
+      @for (reservation of mesReservations(); track reservation.id) {
+        <article class="reservation-card">
+          @if (getEvenement(reservation); as evenement) {
+            <h2>{{ evenement.titre }}</h2>
+
+            <p>
+              <strong>Date de l'événement :</strong>
+              {{ evenement.date | date: 'dd/MM/yyyy' }}
+            </p>
+          }
+
+          <p>
+            <strong>Nombre de places :</strong>
+            {{ reservation.nbPlaces }}
+          </p>
+
+          <p>
+            <strong>Date de réservation :</strong>
+            {{ reservation.dateReservation | date: 'dd/MM/yyyy' }}
+          </p>
+          <button type="button" (click)="annulerReservation(reservation.id)">Annuler</button>
+        </article>
+      }
+    </div>
+  } @else {
+    <p>Vous n'avez aucune réservation pour le moment.</p>
+  }
+</section>

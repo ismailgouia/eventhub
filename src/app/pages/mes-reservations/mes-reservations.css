@@ -1,0 +1,44 @@
+.mes-reservations {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.mes-reservations h1 {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.liste-reservations {
+  display: grid;
+  gap: 20px;
+}
+
+.reservation-card {
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: white;
+}
+
+.reservation-card h2 {
+  margin-bottom: 16px;
+}
+
+.reservation-card p {
+  margin: 10px 0;
+}
+
+.reservation-card button {
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: #dc3545;
+  color: white;
+  cursor: pointer;
+}
+
+.reservation-card button:hover {
+  background-color: #bb2d3b;
+}

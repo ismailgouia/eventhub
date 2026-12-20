@@ -254,4 +254,14 @@ export class Reservations {
       (reservation) => reservation.email === email && reservation.evenementId === evenementId,
     );
   }
+
+  /**
+   * Cancels a reservation using its ID.
+   *
+   * Removing the reservation also releases its seats,
+   * since available places are calculated from reservations.
+   */
+  annulerReservation(id: number): void {
+    this.reservations.update((liste) => liste.filter((reservation) => reservation.id !== id));
+  }
 }
