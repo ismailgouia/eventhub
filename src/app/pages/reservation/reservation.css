@@ -1,0 +1,61 @@
+.reservation {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgb(0 0 0 / 8%);
+}
+
+.reservation h1 {
+  margin-bottom: 10px;
+}
+
+.reservation h2 {
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.reservation form > div {
+  margin-bottom: 20px;
+}
+
+.reservation label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.reservation input:not([type='checkbox']) {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.reservation input[type='checkbox'] {
+  margin-right: 8px;
+}
+
+.reservation button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reservation button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.erreur {
+  margin-top: 6px;
+  color: #dc2626;
+  font-size: 14px;
+}

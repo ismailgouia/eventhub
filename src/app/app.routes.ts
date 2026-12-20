@@ -6,6 +6,11 @@ import { organisateurGuard } from './guards/organisateur-guard';
 
 export const routes: Routes = [
   {
+    path: 'evenements/:id/reserver',
+    loadComponent: () => import('./pages/reservation/reservation').then((m) => m.ReservationPage),
+    canActivate: [authGuard],
+  },
+  {
     path: 'evenements/:id',
     loadComponent: () =>
       import('./pages/detail-evenement/detail-evenement').then((m) => m.DetailEvenement),

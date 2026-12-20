@@ -207,7 +207,11 @@ export class Reservations {
       return 'event-not-found';
     }
 
-    if (!Number.isInteger(reservation.nbPlaces) || reservation.nbPlaces <= 0) {
+    if (
+      !Number.isInteger(reservation.nbPlaces) ||
+      reservation.nbPlaces < 1 ||
+      reservation.nbPlaces > 4
+    ) {
       return 'invalid-quantity';
     }
 

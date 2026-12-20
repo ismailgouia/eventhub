@@ -31,38 +31,13 @@
       @if (dejaReserve()) {
         <p>Vous avez déjà réservé cet événement.</p>
       } @else {
-        <form [formGroup]="formulaireReservation" (ngSubmit)="reserver()">
-          <h2>Réserver des places</h2>
-
-          <label for="nbPlaces">Nombre de places :</label>
-
-          <input
-            id="nbPlaces"
-            type="number"
-            formControlName="nbPlaces"
-            min="1"
-            [max]="placesDisponibles()"
-          />
-
-          <button
-            type="submit"
-            [disabled]="formulaireReservation.invalid || placesDisponibles() === 0"
-          >
-            Confirmer la réservation
-          </button>
-        </form>
+        <a [routerLink]="['/evenements', evenement.id, 'reserver']"> Réserver des places </a>
       }
     } @else if (session.utilisateur()?.role === 'organisateur') {
       <p>Seuls les étudiants peuvent réserver des places.</p>
     } @else {
       <p>Veuillez vous connecter en tant qu'étudiant pour réserver.</p>
       <a routerLink="/connexion">Se connecter</a>
-    }
-
-    @if (messageReservation) {
-      <p class="message-reservation">
-        {{ messageReservation }}
-      </p>
     }
 
     <a routerLink="/evenements">Retour aux événements</a>

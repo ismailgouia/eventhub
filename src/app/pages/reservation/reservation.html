@@ -1,0 +1,104 @@
+@if (evenement) {
+  <section class="reservation">
+    <h1>Réserver des places</h1>
+
+    <h2>{{ evenement.titre }}</h2>
+
+    <p>Places disponibles : {{ placesDisponibles() }}</p>
+
+    <form [formGroup]="formulaireReservation" (ngSubmit)="reserver()">
+      <!-- Nom complet -->
+      <div>
+        <label for="nomComplet">Nom complet :</label>
+        <input id="nomComplet" type="text" formControlName="nomComplet" />
+
+        @if (
+          formulaireReservation.controls.nomComplet.invalid &&
+          formulaireReservation.controls.nomComplet.touched
+        ) {
+          <p class="erreur">
+            @if (formulaireReservation.controls.nomComplet.hasError('required')) {
+              Le nom complet est obligatoire.
+            } @else if (formulaireReservation.controls.nomComplet.hasError('nomCompletInvalide')) {
+              Veuillez saisir au moins deux mots.
+            }
+          </p>
+        }
+      </div>
+
+      <!-- Téléphone -->
+      <div>
+        <label for="telephone">Téléphone :</label>
+        <input id="telephone" type="tel" formControlName="telephone" />
+
+        @if (
+          formulaireReservation.controls.telephone.invalid &&
+          formulaireReservation.controls.telephone.touched
+        ) {
+          <p class="erreur">
+            @if (formulaireReservation.controls.telephone.hasError('required')) {
+              Le numéro de téléphone est obligatoire.
+            } @else if (formulaireReservation.controls.telephone.hasError('pattern')) {
+              Le numéro doit contenir exactement 8 chiffres.
+            }
+          </p>
+        }
+      </div>
+
+      <!-- Nombre de places -->
+      <div>
+        <label for="nbPlaces">Nombre de places :</label>
+        <input id="nbPlaces" type="number" min="1" max="4" formControlName="nbPlaces" />
+
+        @if (
+          formulaireReservation.controls.nbPlaces.invalid &&
+          formulaireReservation.controls.nbPlaces.touched
+        ) {
+          <p class="erreur">
+            @if (formulaireReservation.controls.nbPlaces.hasError('required')) {
+              Le nombre de places est obligatoire.
+            } @else if (formulaireReservation.controls.nbPlaces.hasError('min')) {
+              Vous devez réserver au moins une place.
+            } @else if (formulaireReservation.controls.nbPlaces.hasError('max')) {
+              Vous ne pouvez pas réserver plus de 4 places.
+            } @else if (formulaireReservation.controls.nbPlaces.hasError('placesInsuffisantes')) {
+              Il ne reste que
+              {{ placesDisponibles() }}
+              places disponibles.
+            }
+          </p>
+        }
+      </div>
+
+      <!-- Acceptation du règlement -->
+      <div>
+        <label>
+          <input type="checkbox" formControlName="acceptationReglement" />
+          J'accepte le règlement du club.
+        </label>
+
+        @if (
+          formulaireReservation.controls.acceptationReglement.invalid &&
+          formulaireReservation.controls.acceptationReglement.touched
+        ) {
+          <p class="erreur">Vous devez accepter le règlement du club.</p>
+        }
+      </div>
+
+      <button type="submit" [disabled]="reservationReussie">Confirmer la réservation</button>
+    </form>
+
+    @if (messageReservation) {
+      <p>{{ messageReservation }}</p>
+    }
+
+    @if (reservationReussie) {
+      <a routerLink="/mes-reservations">Consulter mes réservations</a>
+    }
+  </section>
+} @else {
+  <section>
+    <h1>Événement introuvable</h1>
+    <a routerLink="/evenements">Retour aux événements</a>
+  </section>
+}
