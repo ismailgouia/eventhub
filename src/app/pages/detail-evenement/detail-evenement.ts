@@ -1,5 +1,5 @@
 import { Component, inject, computed } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 
 import { Evenements } from '../../services/evenements';
@@ -26,6 +26,7 @@ import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
   templateUrl: './detail-evenement.html',
 })
 export class DetailEvenement {
+  private router = inject(Router);
   protected session = inject(Session);
 
   /**
@@ -82,4 +83,24 @@ export class DetailEvenement {
 
     return this.reservations.aDejaReserve(utilisateur.email, this.id);
   });
+
+  /**
+   * Deletes the current event and its associated reservations.
+   */
+  supprimer(): void {
+    if (!this.evenement) {
+      return;
+    }
+
+    const confirmation = confirm('Voulez-vous vraiment supprimer cet événement ?');
+
+    if (!confirmation) {
+      return;
+    }
+
+    this.reservations.supprimerReservationsParEvenement(this.id);
+    this.evenements.supprimerEvenement(this.id);
+
+    this.router.navigate(['/evenements']);
+  }
 }

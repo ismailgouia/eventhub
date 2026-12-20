@@ -43,6 +43,10 @@ export type ResultatReservation =
 })
 export class Reservations {
   /**
+   * Key used to store reservations in LocalStorage.
+   */
+  private readonly storageKey = 'eventhub_reservations';
+  /**
    * Instance du service Session permettant
    * d'accéder aux informations de l'utilisateur connecté.
    *
@@ -296,7 +300,15 @@ export class Reservations {
   }
 
   /**
-   * Key used to store reservations in LocalStorage.
+   * Deletes all reservations associated with an event.
+   *
+   * @param evenementId Identifiant de l'événement.
    */
-  private readonly storageKey = 'eventhub_reservations';
+  supprimerReservationsParEvenement(evenementId: number): void {
+    this.reservations.update((liste) =>
+      liste.filter((reservation) => reservation.evenementId !== evenementId),
+    );
+
+    localStorage.setItem(this.storageKey, JSON.stringify(this.reservations()));
+  }
 }

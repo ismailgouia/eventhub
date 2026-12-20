@@ -87,4 +87,26 @@ export class Evenements {
 
     return id;
   }
+
+  /**
+   * Updates an existing event.
+   *
+   * @param evenement Événement contenant les nouvelles informations.
+   */
+  modifierEvenement(evenement: Evenement): void {
+    this.evenements.update((liste) => liste.map((e) => (e.id === evenement.id ? evenement : e)));
+
+    localStorage.setItem(this.storageKey, JSON.stringify(this.evenements()));
+  }
+
+  /**
+   * Deletes an event using its ID.
+   *
+   * @param id Identifiant de l'événement à supprimer.
+   */
+  supprimerEvenement(id: number): void {
+    this.evenements.update((liste) => liste.filter((evenement) => evenement.id !== id));
+
+    localStorage.setItem(this.storageKey, JSON.stringify(this.evenements()));
+  }
 }

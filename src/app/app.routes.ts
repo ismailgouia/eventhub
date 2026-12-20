@@ -12,6 +12,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
+    path: 'evenements/:id/modifier',
+    loadComponent: () =>
+      import('./pages/modifier-evenement/modifier-evenement').then((m) => m.ModifierEvenement),
+    canActivate: [authGuard, organisateurGuard],
+  },
+  {
     path: 'evenements/:id',
     loadComponent: () =>
       import('./pages/detail-evenement/detail-evenement').then((m) => m.DetailEvenement),

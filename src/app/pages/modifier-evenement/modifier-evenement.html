@@ -1,0 +1,37 @@
+<section class="formulaire-evenement">
+  <h1>Modifier l'événement</h1>
+
+  <form [formGroup]="formulaire" (ngSubmit)="enregistrer()">
+    <label for="titre">Titre</label>
+    <input id="titre" type="text" formControlName="titre" />
+
+    <label for="description">Description</label>
+    <textarea id="description" formControlName="description"></textarea>
+
+    <label for="categorie">Catégorie</label>
+    <select id="categorie" formControlName="categorie">
+      @for (categorie of categories; track categorie) {
+        <option [value]="categorie">{{ categorie }}</option>
+      }
+    </select>
+
+    <label for="club">Club organisateur</label>
+    <input id="club" type="text" formControlName="club" />
+
+    <label for="lieu">Lieu</label>
+    <input id="lieu" type="text" formControlName="lieu" />
+
+    <label for="date">Date</label>
+    <input id="date" type="date" formControlName="date" />
+
+    <label for="capacite">Capacité</label>
+    <input id="capacite" type="number" formControlName="capacite" />
+
+    <label>
+      <input type="checkbox" formControlName="gratuit" />
+      Événement gratuit
+    </label>
+
+    <button type="submit">Enregistrer les modifications</button>
+  </form>
+</section>

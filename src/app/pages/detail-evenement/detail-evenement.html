@@ -35,6 +35,9 @@
       }
     } @else if (session.utilisateur()?.role === 'organisateur') {
       <p>Seuls les étudiants peuvent réserver des places.</p>
+
+      <a [routerLink]="['/evenements', evenement.id, 'modifier']"> Modifier l'événement </a>
+      <button type="button" (click)="supprimer()">Supprimer l'événement</button>
     } @else {
       <p>Veuillez vous connecter en tant qu'étudiant pour réserver.</p>
       <a routerLink="/connexion">Se connecter</a>
