@@ -47,6 +47,14 @@ export const routes: Routes = [
     redirectTo: 'evenements',
     pathMatch: 'full',
   },
+  {
+    path: 'organisateur/tableau-de-bord',
+    loadComponent: () =>
+      import('./pages/tableau-de-bord-organisateur/tableau-de-bord-organisateur').then(
+        (m) => m.TableauDeBordOrganisateur,
+      ),
+    canActivate: [authGuard, organisateurGuard],
+  },
 
   {
     path: '**',

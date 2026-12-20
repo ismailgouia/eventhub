@@ -1,0 +1,41 @@
+<section class="tableau-de-bord">
+  <h1>Tableau de bord organisateur</h1>
+
+  <div class="statistiques">
+    <article class="carte-statistique">
+      <h2>Événements</h2>
+      <p>{{ nombreEvenements() }}</p>
+    </article>
+
+    <article class="carte-statistique">
+      <h2>Réservations</h2>
+      <p>{{ nombreReservations() }}</p>
+    </article>
+
+    <article class="carte-statistique">
+      <h2>Places réservées</h2>
+      <p>{{ nombrePlacesReservees() }}</p>
+    </article>
+  </div>
+  <div class="liste-statistiques">
+    <h2>Statistiques des événements</h2>
+
+    @for (stat of statistiquesEvenements(); track stat.evenement.id) {
+      <article class="carte-evenement">
+        <h3>{{ stat.evenement.titre }}</h3>
+
+        <p>
+          <strong>Places réservées :</strong>
+          {{ stat.placesReservees }}
+        </p>
+
+        <p>
+          <strong>Places disponibles :</strong>
+          {{ stat.placesDisponibles }}
+        </p>
+      </article>
+    } @empty {
+      <p>Aucun événement disponible.</p>
+    }
+  </div>
+</section>
