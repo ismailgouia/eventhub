@@ -1,7 +1,9 @@
 .mes-reservations {
   max-width: 900px;
+  width: calc(100% - 40px);
   margin: 40px auto;
   padding: 20px;
+  box-sizing: border-box;
 }
 
 .mes-reservations h1 {
@@ -41,4 +43,66 @@
 
 .reservation-card button:hover {
   background-color: #bb2d3b;
+}
+
+
+.reservation-card {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.reservation-card p {
+  line-height: 1.6;
+}
+
+.reservation-card button {
+  transition: background-color 0.2s ease;
+}
+
+.reservation-card button:focus-visible {
+  outline: 3px solid #fca5a5;
+  outline-offset: 3px;
+}
+
+
+/* Tablettes */
+@media (max-width: 768px) {
+  .mes-reservations {
+    margin: 30px auto;
+  }
+
+  .reservation-card {
+    padding: 20px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  .mes-reservations {
+    width: calc(100% - 24px);
+    margin: 20px auto;
+    padding: 12px;
+  }
+
+  .mes-reservations h1 {
+    font-size: 1.5rem;
+    margin-bottom: 22px;
+  }
+
+  .reservation-card {
+    padding: 18px;
+  }
+
+  .reservation-card h2 {
+    font-size: 1.2rem;
+  }
+
+  .reservation-card p {
+    font-size: 0.9rem;
+  }
+
+  .reservation-card button {
+    width: 100%;
+    padding: 12px;
+  }
 }

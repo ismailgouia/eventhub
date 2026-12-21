@@ -13,3 +13,88 @@
 .evenements-recommandes p {
   color: #6b7280;
 }
+
+@media (max-width: 768px) {
+  .evenements-recommandes {
+    margin-top: 35px;
+    padding-top: 20px;
+  }
+
+  .evenements-recommandes h2 {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .evenements-recommandes h2 {
+    font-size: 1.2rem;
+  }
+}
+
+.liste-evenements {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.liste-evenements h1 {
+  margin-bottom: 24px;
+}
+
+.liste-evenements > input,
+.liste-evenements > select {
+  padding: 11px 14px;
+  margin: 0 10px 16px 0;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.liste-evenements > input {
+  width: 100%;
+  max-width: 400px;
+}
+
+.liste-evenements > select {
+  max-width: 220px;
+  background-color: white;
+}
+
+.liste-evenements > input:focus,
+.liste-evenements > select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* Tablettes */
+@media (max-width: 768px) {
+  .liste-evenements {
+    padding: 20px;
+  }
+
+  .liste-evenements > input {
+    max-width: 100%;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  .liste-evenements {
+    margin: 20px auto;
+    padding: 14px;
+  }
+
+  .liste-evenements h1 {
+    font-size: 1.5rem;
+  }
+
+  .liste-evenements > input,
+  .liste-evenements > select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 14px;
+  }
+}

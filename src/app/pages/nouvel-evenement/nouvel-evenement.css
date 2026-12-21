@@ -59,3 +59,56 @@ button:disabled {
   background-color: #999;
   cursor: not-allowed;
 }
+
+form {
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+}
+
+button {
+  transition: background-color 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+/* Tablettes */
+@media (max-width: 768px) {
+  form {
+    margin: 30px auto;
+    padding: 24px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  form {
+    width: calc(100% - 24px);
+    margin: 20px auto;
+    padding: 18px;
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  input:not([type='checkbox']),
+  textarea,
+  select {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  button {
+    padding: 14px;
+  }
+}

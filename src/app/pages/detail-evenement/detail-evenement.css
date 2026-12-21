@@ -1,5 +1,8 @@
 .detail-evenement {
   max-width: 1000px;
+  width: calc(100% - 40px); 
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   margin: 40px auto;
   padding: 30px;
 }
@@ -43,4 +46,72 @@
 .detail-evenement button:hover,
 .evenement-introuvable a:hover {
   background-color: #444444;
+}
+
+
+.detail-evenement a:focus-visible,
+.detail-evenement button:focus-visible,
+.evenement-introuvable a:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.detail-evenement button:hover {
+  background-color: #b91c1c;
+}
+
+
+/* Tablettes */
+@media (max-width: 768px) {
+  .detail-evenement {
+    margin: 30px auto;
+    padding: 24px;
+  }
+
+  .evenement-introuvable {
+    width: calc(100% - 40px);
+    margin: 50px auto;
+    box-sizing: border-box;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  .detail-evenement {
+    width: calc(100% - 24px);
+    margin: 20px auto;
+    padding: 18px;
+  }
+
+  .detail-evenement h1 {
+    font-size: 1.5rem;
+  }
+
+  .detail-evenement p {
+    font-size: 0.95rem;
+  }
+
+  .detail-evenement a,
+  .detail-evenement button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  .evenement-introuvable {
+    width: calc(100% - 24px);
+    margin: 30px auto;
+    padding: 20px;
+  }
+
+  .evenement-introuvable h1 {
+    font-size: 1.5rem;
+  }
+
+  .evenement-introuvable a {
+    display: block;
+    box-sizing: border-box;
+  }
 }

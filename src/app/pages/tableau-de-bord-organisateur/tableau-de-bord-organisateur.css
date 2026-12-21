@@ -1,7 +1,9 @@
 .tableau-de-bord {
   max-width: 1100px;
+  width: calc(100% - 40px);
   margin: 40px auto;
   padding: 30px;
+  box-sizing: border-box;
 }
 
 .tableau-de-bord h1 {
@@ -36,9 +38,19 @@
   font-weight: 700;
 }
 
-@media (max-width: 700px) {
+/* Tablettes */
+@media (max-width: 768px) {
+  .statistiques {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
   .statistiques {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 }
 
@@ -69,4 +81,71 @@
 .carte-evenement p {
   margin-bottom: 8px;
   color: #4b5563;
+}
+
+
+.carte-statistique {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.carte-statistique p {
+  overflow-wrap: anywhere;
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  .tableau-de-bord {
+    width: calc(100% - 24px);
+    margin: 20px auto;
+    padding: 18px;
+  }
+
+  .tableau-de-bord h1 {
+    font-size: 1.5rem;
+    margin-bottom: 22px;
+  }
+
+  .carte-statistique {
+    padding: 20px;
+  }
+
+  .carte-statistique p {
+    font-size: 1.7rem;
+  }
+}
+
+.liste-statistiques {
+  min-width: 0;
+}
+
+.carte-evenement {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.carte-evenement p {
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .liste-statistiques {
+    margin-top: 28px;
+  }
+
+  .liste-statistiques h2 {
+    font-size: 1.2rem;
+  }
+
+  .carte-evenement {
+    padding: 18px;
+  }
+
+  .carte-evenement h3 {
+    font-size: 1rem;
+  }
+
+  .carte-evenement p {
+    font-size: 0.9rem;
+  }
 }

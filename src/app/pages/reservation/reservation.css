@@ -59,3 +59,58 @@
   color: #dc2626;
   font-size: 14px;
 }
+
+.reservation {
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+}
+
+.reservation input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+}
+
+.reservation button {
+  font-size: 15px;
+  transition: background-color 0.2s ease;
+}
+
+.reservation button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.reservation a {
+  display: inline-block;
+  margin-top: 18px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* Tablettes */
+@media (max-width: 768px) {
+  .reservation {
+    margin: 30px auto;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  .reservation {
+    width: calc(100% - 24px);
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  .reservation h1 {
+    font-size: 1.5rem;
+  }
+
+  .reservation h2 {
+    font-size: 1.15rem;
+  }
+
+  .reservation button {
+    padding: 14px 10px;
+  }
+}

@@ -40,3 +40,74 @@
   font-size: 0.85rem;
   font-weight: 600;
 }
+
+@media (max-width: 480px) {
+  .badge {
+    padding: 4px 9px;
+    font-size: 0.75rem;
+  }
+
+  .statut-termine {
+    font-size: 0.75rem;
+  }
+}
+
+.carte-evenement {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  margin-bottom: 20px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 5%);
+}
+
+.carte-evenement h2 {
+  margin-bottom: 14px;
+  font-size: 1.4rem;
+  color: #1f2937;
+}
+
+.carte-evenement p {
+  margin-bottom: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.carte-evenement .categorie {
+  margin-bottom: 14px;
+}
+
+.carte-evenement button {
+  margin: 8px 8px 0 0;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #1e293b;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.carte-evenement button:hover {
+  background-color: #334155;
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  .carte-evenement {
+    padding: 18px;
+  }
+
+  .carte-evenement h2 {
+    font-size: 1.2rem;
+  }
+
+  .carte-evenement button {
+    display: block;
+    width: 100%;
+    margin: 10px 0 0;
+  }
+}

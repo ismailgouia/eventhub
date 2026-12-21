@@ -2,6 +2,8 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
   padding: 20px 40px;
   background-color: #1e293b;
 }
@@ -15,6 +17,8 @@ header {
 
 nav {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 25px;
 }
 
@@ -32,4 +36,44 @@ nav a:hover {
 nav a.active {
   color: #38bdf8;
   font-weight: bold;
+}
+
+nav span {
+  color: white;
+}
+
+nav button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #334155;
+  color: white;
+  cursor: pointer;
+}
+
+/* Tablettes et smartphones */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 16px;
+  }
+}
+
+/* Petits smartphones */
+@media (max-width: 480px) {
+  nav {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  nav a,
+  nav span,
+  nav button {
+    font-size: 14px;
+  }
 }
