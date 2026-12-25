@@ -10,6 +10,6 @@ import { Reservations } from '../../services/reservations';
   templateUrl: './en-tete.html',
 })
 export class EnTete {
-  protected session=inject(Session);
+  protected session = inject(Session);
   protected reservations = inject(Reservations);
 }
